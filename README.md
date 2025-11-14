@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BudgetNoypi - Budget Tracking App
 
-## Getting Started
+A budget tracking application for ordinary Filipinos, built with Next.js, TypeScript, Shadcn UI, and Supabase.
 
-First, run the development server:
+## Features
+
+- User authentication with email/password and Google SSO
+- Protected dashboard
+- Simple budget overview (placeholder for future features)
+
+## Setup Instructions
+
+### 1. Install Dependencies
+
+```bash
+npm install
+```
+
+### 2. Set up Supabase
+
+1. Create a new project on [Supabase](https://supabase.com)
+2. Go to Settings > API to get your project URL and anon key
+3. Update `.env.local` with your Supabase credentials:
+
+```
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+```
+
+### 3. Set up Database
+
+1. Go to your Supabase Dashboard → SQL Editor
+2. Copy and run the SQL from `database-schema.sql` in your project
+3. This creates the `transactions` table with proper security policies
+
+### 4. Configure Authentication
+
+1. In your Supabase dashboard, go to Authentication > Providers
+2. Enable Google OAuth:
+   - Go to Google Cloud Console
+   - Create a new project or select existing
+   - Enable Google+ API
+   - Create OAuth 2.0 credentials
+   - Add authorized redirect URIs: `https://your-project.supabase.co/auth/v1/callback`
+   - Copy Client ID and Client Secret to Supabase Google provider settings
+
+### 5. Run the Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) with your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `src/app/` - Next.js app router pages
+- `lib/supabase.ts` - Supabase client configuration
+- `middleware.ts` - Authentication middleware
+- `components/ui/` - Shadcn UI components
 
-## Learn More
+## Next Steps
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Implement budget tracking features
+- Add expense/income categories
+- Create charts and reports
+- Add more authentication providers
